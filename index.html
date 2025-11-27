@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>هدايا فودافون - أيمن</title>
+    <style>
+        body { font-family: Arial; text-align: center; padding: 20px; }
+        .container { max-width: 400px; margin: 0 auto; }
+        input { width: 100%; padding: 10px; margin: 10px 0; }
+        button { background: #e60000; color: white; padding: 10px 20px; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>أيمن - هدايا فودافون</h1>
+        <input type="text" id="number" placeholder="ادخل رقمك">
+        <input type="password" id="password" placeholder="ادخل كلمة المرور">
+        <button onclick="getGift()">خذ الهدية</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        async function getGift() {
+            const number = document.getElementById('number').value;
+            const password = document.getElementById('password').value;
+            const resultDiv = document.getElementById('result');
+            
+            resultDiv.innerHTML = "جاري الحصول على الهدية...";
+            
+            try {
+                const response = await fetch('/api/get-gift', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ number, password })
+                });
+                
+                const data = await response.json();
+                resultDiv.innerHTML = data.message;
+            } catch (error) {
+                resultDiv.innerHTML = "حدث خطأ في الاتصال";
+            }
+        }
+    </script>
+</body>
+</html>
